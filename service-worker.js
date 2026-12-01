@@ -1,11 +1,11 @@
-const CACHE_VERSION = "v24";
+const CACHE_VERSION = "v25";
 const APP_SHELL_CACHE = `app-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
 const TIMEOUT_RED = 3000;
 
 // Sin estos la app no arranca: si falla uno, la instalación se cancela y se conserva la versión anterior
 const ESENCIALES = [
-  "./", "./index.html", "./styles.css", "./app.js", "./mapa-offline.js",
+  "./", "./index.html", "./styles.css", "./app.js", "./mapa-offline.js", "./jsQR.js",
   "./almacen.js", "./ajustes.js", "./manifest.webmanifest","./qr.js", "./compartir.js"
 ];
 // Si alguno falta, no pasa nada
