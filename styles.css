@@ -1,0 +1,211 @@
+:root{--fondo:#0e1a1e;--sup:#15262b;--sup2:#1c333a;--linea:#2a4850;--texto:#e8f1f2;--suave:#9ab5bb;--terra:#fe9c1b;--ambar:#fec07f;--agua:#4db6c9;--musgo:#19b5a0;--alerta:#e0644d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none;background:var(--fondo)}
+body{display:grid;grid-template-rows:auto 1fr auto;color:var(--texto);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.01em}
+h1{font-size:1.7rem}h2{font-size:1.15rem;margin:22px 0 6px}
+[hidden]{display:none!important}.oculto{display:none}
+.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button,select,input{min-height:48px}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+
+.banner{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:var(--sup);border-bottom:1px solid var(--linea);transition:background .3s}
+.banner.sin-conexion{background:#4a2a22}
+.punto{width:10px;height:10px;border-radius:50%;background:var(--musgo);flex:none}
+.sin-conexion .punto{background:var(--alerta)}
+.b-info{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.2}.b-info small{color:var(--suave);font-size:.75rem}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;border:1.5px solid var(--linea);background:none;color:var(--texto);border-radius:99px;padding:6px 14px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.chip .i{width:18px;height:18px}
+.chip-p{background:var(--terra);border-color:var(--terra);color:#1a1208}
+.pend{background:var(--ambar);color:#20170a;border-radius:99px;padding:0 7px;font-size:.75rem}
+
+main{position:relative;min-height:0;overflow:hidden}
+#mapa{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.flota{position:absolute;margin:0;padding:6px 12px;border-radius:99px;background:rgba(21,38,43,.92);border:1px solid var(--linea);font-size:.82rem}
+.gps-info{left:12px;top:12px}
+.zona-tag{left:12px;top:52px;display:flex;align-items:center;gap:6px;color:var(--musgo)}.zona-tag .i{width:16px;height:16px}
+.zona-info{left:12px;right:80px;bottom:90px;border-radius:14px;background:var(--terra);border-color:var(--terra);color:#1a1208}
+.controles{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:12px}
+.redondo{width:52px;height:52px;border-radius:50%;border:1px solid var(--linea);background:rgba(21,38,43,.95);color:var(--texto);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
+.acciones-mapa{position:absolute;left:12px;right:12px;bottom:16px;display:flex;gap:10px;justify-content:center}
+.acciones-mapa .btn{flex:1;max-width:210px}
+.atrib{position:absolute;left:8px;bottom:2px;font-size:.65rem;color:var(--suave)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:99px;padding:12px 20px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.btn:disabled{opacity:.5}
+.btn-p{background:var(--terra);color:#1a1208}
+.btn-s{background:var(--sup2);color:var(--texto);border:1px solid var(--linea)}
+.btn-peligro{background:var(--alerta);color:#fff}
+.btn-grande{flex:1;padding:14px}
+.btn-mini{min-height:44px;padding:8px 14px;font-size:.88rem;box-shadow:none}
+.btn.grabando{background:var(--alerta);color:#fff;border-color:var(--alerta)}
+
+.tabs{display:flex;background:var(--sup);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom);position:relative;z-index:5}
+.tab{flex:1;min-height:60px;border:0;background:none;color:var(--suave);font:inherit;font-size:.75rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.tab.on{color:var(--ambar);font-weight:700}
+
+/* Paneles que suben sobre el mapa */
+.vista{position:absolute;inset:16% 0 0 0;z-index:4;overflow:auto;overscroll-behavior:contain;padding:10px 18px 28px;background-color:var(--sup);background-image:repeating-radial-gradient(circle at 90% -15%,transparent 0 30px,rgba(120,190,200,.07) 31px 32px);border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.5);visibility:hidden;transform:translateY(105%);transition:transform .28s ease,visibility .28s}
+.vista.abierta{visibility:visible;transform:none}
+.asa{display:block;width:44px;height:5px;border-radius:9px;background:var(--linea);margin:0 auto 14px}
+.cab{display:flex;align-items:center;justify-content:space-between}
+.contador{font:600 .85rem system-ui;background:var(--sup2);border:1px solid var(--linea);border-radius:99px;padding:2px 10px;vertical-align:middle}
+.fila{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ayuda{font-size:.85rem;color:var(--suave);margin:8px 0}
+.vacio{color:var(--suave);margin-top:28px}
+.error{color:var(--alerta);font-weight:600}
+
+/* Bitácora: fotos grandes con el texto encima */
+.galeria,.filas{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.reg{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,var(--sup2),#24444c)}
+.reg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reg-txt{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 12px;background:linear-gradient(transparent,rgba(10,15,12,.9))}
+.reg-txt h3{font-size:1.05rem;display:flex;align-items:center;gap:6px}.reg-txt h3 .i{width:18px;height:18px;color:var(--ambar)}
+.reg-txt p{margin:2px 0;font-size:.82rem;color:#cfd8cd}
+.est{font-size:.75rem;font-weight:700}.est.ok{color:var(--musgo)}.est.cola{color:var(--ambar)}.est.local{color:#cfd8cd}
+.reg-acc{position:absolute;top:10px;right:10px;display:flex;gap:8px}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,15,12,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
+.fila-r{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.fila-r>div{flex:1;min-width:0}.fila-r h3{font-size:1rem;font-family:inherit}.fila-r p{margin:0;font-size:.8rem;color:var(--suave)}
+.fila-r .ib{background:var(--sup2);border:1px solid var(--linea)}.fila-r .ib.on{background:var(--terra);border-color:var(--terra);color:#1a1208}
+
+.etiqueta{display:block;font-weight:600;margin:14px 0 6px;font-size:.9rem}
+input[type=text],select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid var(--linea);border-radius:12px;background:var(--sup2);color:var(--texto)}
+.dial{display:block;width:min(70vw,300px,38dvh);margin:6px auto 0}
+#dial,#meta{transform-origin:100px 100px;transition:transform .12s linear}
+.aro{fill:var(--sup2);stroke:var(--linea);stroke-width:3}
+.pt{font:700 15px Georgia,serif;fill:var(--texto);text-anchor:middle}.pt.n{fill:var(--alerta)}
+.tick{stroke:var(--suave);stroke-width:1.2}
+.aguja{stroke:var(--texto);stroke-width:5;stroke-linecap:round}.flecha{fill:var(--terra)}.centro{fill:var(--texto)}
+.rumbo-num{font:700 2.2rem Georgia,serif;text-align:center;margin:4px 0}
+.estado-ruta{text-align:center;color:var(--ambar);margin:0 0 6px;font-weight:600}
+.datos{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:14px 0}.datos dt{color:var(--suave)}.datos dd{margin:0;font-weight:600;text-align:right}
+
+.overlay{position:fixed;inset:0;z-index:30;background:rgba(5,9,7,.7);display:flex;align-items:flex-end}
+.overlay.centro{align-items:center;justify-content:center;padding:20px}
+.hoja{width:100%;max-height:92dvh;overflow:auto;background:var(--sup);border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));animation:sube .22s ease-out}
+.foto-fila{display:flex;align-items:center;gap:12px;margin-top:12px}.foto-fila img{width:84px;height:84px;border-radius:14px;object-fit:cover}
+.modal-caja{width:100%;max-width:380px;background:var(--sup);border:1px solid var(--linea);border-radius:22px;padding:24px 20px 18px;text-align:center;animation:sube .2s ease-out}
+.modal-icono{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--musgo)}
+.modal-icono .i{width:28px;height:28px}.modal-icono.cola{background:var(--ambar);color:#20170a}.modal-icono.peligro{background:var(--alerta)}
+.modal-caja p{color:var(--suave);margin:8px 0 14px}.modal-acciones{display:flex;gap:10px;margin-top:14px}
+@keyframes sube{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.camara{position:fixed;inset:0;z-index:40;background:#000}.camara video{width:100%;height:100%;object-fit:cover}
+.camara-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 16px}
+.camara-btn{width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center}
+.camara-bottom{position:absolute;bottom:0;left:0;right:0;display:grid;justify-items:center;gap:10px;padding:20px 0 calc(28px + env(safe-area-inset-bottom))}
+.camara-tip{margin:0;color:#fff;font-size:.9rem;text-shadow:0 1px 4px #000}
+.disparo{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.3)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.flash.on{animation:fl .25s}
+@keyframes fl{from{opacity:.8}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Teléfono horizontal y tabletas/escritorio: el panel pasa a un lado del mapa */
+@media (min-width:768px),(max-height:480px) and (orientation:landscape){
+  .vista{inset:0 auto 0 0;width:min(400px,55%);border-radius:0 26px 26px 0;transform:translateX(-105%)}
+  .vista.abierta{transform:none}
+  .galeria{grid-template-columns:1fr}
+}
+@media (max-height:480px){.banner{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}.tab{min-height:46px;flex-direction:row;gap:8px}.gps-info{display:none}.zona-tag{top:12px}.dial{width:min(40vw,200px)}.redondo{width:46px;height:46px}.btn{min-height:44px}}
+@media (min-width:768px){
+  body{grid-template-columns:92px 1fr;grid-template-rows:auto 1fr}
+  .banner{grid-column:1/3;padding-inline:20px}main{grid-column:2}
+  .tabs{grid-column:1;grid-row:2;flex-direction:column;justify-content:flex-start;border-top:0;border-right:1px solid var(--linea);padding-top:10px}
+  .tab{flex:0 0 auto;min-height:78px}
+  .overlay{align-items:center;justify-content:center;padding:20px}.hoja{max-width:460px;border-radius:24px}
+  .gps-info{left:calc(min(400px,55%) + 12px)}.zona-tag{left:calc(min(400px,55%) + 12px)}
+}
+/* ---------- Tachita del buscador y deslizar tarjetas ---------- */
+.campo{position:relative}
+.campo input{padding-right:52px}
+#btnLimpiar{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:50%;background:none;color:var(--ambar);display:grid;place-items:center;cursor:pointer}
+.asa,.cab{touch-action:none;cursor:grab}
+.reg-acc{z-index:1}
+.atrib{color:#333;background:rgba(255,255,255,.85);border-radius:4px;padding:0 4px}
+
+/* ---------- Banner: estado de red y GPS en el mismo lugar ---------- */
+.banner{min-height:calc(66px + env(safe-area-inset-top))}
+.b-info{display:grid;align-items:center}
+.b-red,.b-gps{grid-area:1/1;transition:opacity .6s ease,transform .6s ease,visibility .6s}
+.b-red{display:flex;flex-direction:column}
+.b-gps{font-size:.85rem;font-weight:600;opacity:0;visibility:hidden;transform:translateY(10px)}
+.ver-gps .b-red{opacity:0;visibility:hidden;transform:translateY(-10px)}
+.ver-gps .b-gps{opacity:1;visibility:visible;transform:none}
+.zona-tag{top:12px}
+@media (min-width:768px){.zona-tag{left:calc(min(400px,55%) + 12px)}}
+@media (max-height:480px){.banner{min-height:48px}}
+
+/* ---------- Bitácora: puntos y rutas grabadas ---------- */
+.sub{display:flex;gap:4px;margin:12px 0 0;padding:4px;border:1px solid var(--linea);border-radius:99px}
+.sub button{flex:1;min-height:42px;border:0;border-radius:99px;background:none;color:var(--suave);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+.sub button.on{background:var(--terra);color:#1a1208}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=number]{display:block;width:100%;margin-top:6px;font:inherit;padding:12px;border:1.5px solid var(--linea);border-radius:12px;background:var(--sup2);color:var(--texto)}
+
+/* ---------- Franja fija de la tarjeta (rayita para deslizar) ---------- */
+.asa{position:sticky;top:-10px;z-index:3;width:auto;height:28px;margin:-10px -18px 4px;background:var(--sup);border-radius:0}
+.asa::before{content:"";position:absolute;left:50%;top:10px;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:var(--linea)}
+
+/* ---------- Secciones de Explorar ---------- */
+.bloque{margin-top:16px;padding:14px;background:var(--fondo);border:1px solid var(--linea);border-radius:18px}
+.bloque h2{display:flex;align-items:center;gap:10px;margin:0 0 8px;color:var(--ambar)}
+.bloque h2 .i{width:36px;height:36px;padding:8px;border-radius:50%;background:var(--terra);color:#1a1208}
+.bloque .filas{margin-top:4px}
+.bloque .fila-r{gap:8px}.bloque .fila-r:last-child{border-bottom:0}
+
+/* ---------- Estado de descarga ---------- */
+.dl span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid #ff6b5e;color:#ff6b5e;font-size:.6rem;font-weight:700}
+.dl .i{width:16px;height:16px;stroke-width:3}
+.dl.ok span{background:#1ed760;border-color:#1ed760;color:#08240f}
+.reg-dl{position:absolute;top:10px;left:10px;z-index:1}
+.reg-acc .ib.on{background:var(--terra);color:#1a1208}
+
+/* ---------- Mostrar u ocultar fotos y rutas ---------- */
+.redondo.apagado{color:var(--suave);position:relative}
+.redondo.apagado::after{content:"";position:absolute;width:30px;height:3px;border-radius:3px;background:var(--terra);transform:rotate(-45deg)}
+.ocultar-ruta{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);min-height:44px;background:var(--sup);white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+/* Aviso de progreso arriba, para no encimarse con «Ocultar ruta» */
+.zona-info{top:64px;bottom:auto;left:12px;right:76px}
+.llegar{display:flex;width:max-content;margin-top:8px}
+.engrane{background:var(--sup2);border:1px solid var(--linea);cursor:pointer}
+
+/*  Botones del mapa por encima de la marca de agua  */
+.acciones-mapa{z-index:2;bottom:24px}
+.ocultar-ruta{bottom:88px}
+
+/*  Botones del encabezado de la Bitácora  */
+.acc-cab{display:flex;gap:8px}
+
+/*  Hojas de compartir  */
+#compartir .btn,#selector .btn{white-space:nowrap;padding:12px 14px}
+.pestanas{display:flex;gap:4px;margin:12px 0 0;padding:4px;border:1px solid var(--linea);border-radius:99px}
+.pestanas button{flex:1;min-height:42px;border:0;border-radius:99px;background:none;color:var(--suave);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+.pestanas button.on{background:var(--terra);color:#1a1208}
+.hoja-sel{display:flex;flex-direction:column;overflow:hidden;max-height:88dvh}
+.sel-lista{flex:1;min-height:0;overflow:auto;padding:2px}
+.mini-grid{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{position:relative;display:block;width:100%;min-height:0;aspect-ratio:4/3;padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--sup2),#24444c);color:var(--texto);font:inherit;text-align:left;cursor:pointer}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini .i{position:absolute;top:8px;left:8px;width:20px;height:20px;color:var(--ambar);filter:drop-shadow(0 1px 3px #000)}
+.mini span{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 6px;background:linear-gradient(transparent,rgba(10,15,12,.9));font-size:.75rem;color:#cfd8cd;line-height:1.25}
+.mini b{display:block;color:var(--texto);font:600 .85rem Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini.on{border-color:var(--terra)}
+.mini.on::after{content:"✓";position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--terra);color:#1a1208;display:grid;place-items:center;font-weight:700;font-size:.8rem}
+
+/*  Código QR y escáner  */
+.qr{display:block;margin:12px auto;border-radius:12px;image-rendering:pixelated;max-width:100%}
+.marco-qr{position:absolute;left:50%;top:50%;width:min(66vw,280px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--ambar);border-radius:22px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35);pointer-events:none}
+
+/*  Tarjetas de la Bitácora más bajas y con mejor contraste  */
+.reg{aspect-ratio:16/9}
+.reg::before{content:"";position:absolute;inset:0 0 auto 0;height:70px;background:linear-gradient(rgba(10,15,12,.6),transparent);z-index:1;pointer-events:none}
+.reg-txt{z-index:1;display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;padding:46px 14px 12px;background:linear-gradient(transparent,rgba(10,15,12,.6) 35%,rgba(10,15,12,.93))}
+.reg-txt h3,.reg-txt p{flex:0 0 100%;min-width:0;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.reg-txt p ~ p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reg-txt .est{order:2;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.reg-txt .llegar{order:1;margin:4px auto 0 0;min-height:34px;padding:4px 12px;font-size:.8rem}
+.reg-txt .llegar .i{width:16px;height:16px}
+
+/*  Separador de los ajustes  */
+.linea{border:0;border-top:1px solid var(--linea);margin:16px 0}

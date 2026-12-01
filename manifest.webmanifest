@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "BuenRumbo",
+  "short_name": "Buenrumbo",
+  "description": "Mapa offline, puntos con foto y bitácora de senderismo sin señal.",
+  "lang": "es-MX",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15262b",
+  "theme_color": "#15262b",
+  "icons": [
+    { "src": "img/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icono-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

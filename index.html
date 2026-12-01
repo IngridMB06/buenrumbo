@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15262b">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="BuenRumbo: mapa offline, puntos con foto y bitácora de senderismo, incluso sin señal.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icono.png">
+  <link rel="apple-touch-icon" href="img/icono-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>BuenRumbo</title>
+</head>
+<body>
+  <!-- Íconos de Lucide (ISC), incrustados para que aparezcan al instante -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-locate-fixed" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+    <symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-tent" viewBox="0 0 24 24"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></symbol>
+    <symbol id="i-git-fork" viewBox="0 0 24 24"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></symbol>
+    <symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-navigation" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
+    <symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+  </svg>
+  <header id="banner" class="banner">
+    <span class="punto" aria-hidden="true"></span>
+    <span class="b-info">
+      <span class="b-red" role="status" aria-live="polite"><b id="bTexto">Comprobando…</b><small id="bSub"></small></span>
+      <span id="gpsInfo" class="b-gps">Buscando GPS…</span>
+    </span>
+    <button id="btnInstalar" class="chip" type="button" hidden>Instalar</button>
+    <button id="btnSync" class="chip chip-p" type="button"><svg class="i"><use href="#i-refresh-cw"/></svg>Sincronizar<span id="bPend" class="pend" hidden></span></button>
+  </header>
+
+  <main>
+    <canvas id="mapa" aria-label="Mapa de la zona"></canvas>
+    <p id="zonaTag" class="flota zona-tag" hidden><svg class="i"><use href="#i-check"/></svg>Mapa guardado</p>
+    <div class="controles">
+      <button id="zMas" class="redondo" type="button" aria-label="Acercar"><svg class="i"><use href="#i-plus"/></svg></button>
+      <button id="zMenos" class="redondo" type="button" aria-label="Alejar"><svg class="i"><use href="#i-minus"/></svg></button>
+      <button id="btnFotos" class="redondo" type="button" aria-label="Mostrar fotos en el mapa"><svg class="i"><use href="#i-eye"/></svg></button>
+      <button id="btnCentrar" class="redondo" type="button" aria-label="Centrar en mi posición"><svg class="i"><use href="#i-locate-fixed"/></svg></button>
+    </div>
+    <p id="zonaInfo" class="flota zona-info" hidden></p>
+    <button id="btnOcultarRuta" class="chip ocultar-ruta" type="button" hidden><svg class="i"><use href="#i-x"/></svg>Ocultar ruta</button>
+    <div class="acciones-mapa">
+      <button id="btnPunto" class="btn btn-p" type="button"><svg class="i"><use href="#i-camera"/></svg>Marcar punto</button>
+      <button id="btnRuta" class="btn btn-s" type="button"><svg class="i"><use href="#i-route"/></svg><span>Grabar ruta</span></button>
+    </div>
+
+    <section id="v-bitacora" class="vista" aria-label="Bitácora">
+      <span class="asa" aria-hidden="true"></span>
+      <div class="cab"><h1>Bitácora <span id="contador" class="contador">0</span></h1>
+        <div class="acc-cab">
+          <button id="btnCompartir" class="ib engrane" type="button" aria-label="Compartir ruta o punto"><svg class="i"><use href="#i-share-2"/></svg></button>
+          <button id="btnEscanear" class="ib engrane" type="button" aria-label="Escanear código QR"><svg class="i"><use href="#i-qr-code"/></svg></button>
+          <button id="btnAjustes" class="ib engrane" type="button" aria-label="Ajustes de almacenamiento"><svg class="i"><use href="#i-settings"/></svg></button>
+        </div>
+      </div>
+      <p id="uso" class="ayuda"></p>
+      <div class="sub" role="group" aria-label="Qué mostrar">
+        <button type="button" data-s="puntos">Puntos <span id="nPuntos"></span></button>
+        <button type="button" data-s="rutas">Rutas grabadas <span id="nRutas"></span></button>
+      </div>
+      <ul id="lista" class="galeria"></ul>
+      <p id="listaVacia" class="vacio">Aún no hay registros. Marca un punto con foto o graba tu primera ruta desde el mapa.</p>
+    </section>
+    <small class="atrib">OpenFreeMap © OpenMapTiles · © OpenStreetMap</small>
+
+    <section id="v-explorar" class="vista" aria-label="Explorar">
+      <span class="asa" aria-hidden="true"></span>
+      <div class="cab"><h1>Explorar</h1></div>
+      <p class="ayuda">Con internet: busca senderos cerca del centro del mapa. Descarga el mapa de tu zona antes de salir.</p>
+      <div class="bloque">
+      <h2><svg class="i"><use href="#i-navigation"/></svg>Ir a una dirección</h2>
+      <form id="formDir">
+        <div class="campo">
+          <input id="direccion" type="text" enterkeyhint="search" placeholder="Calle, colonia, municipio o lugar" aria-label="Dirección de destino" autocomplete="off">
+          <button id="btnLimpiar" type="button" aria-label="Borrar búsqueda" hidden><svg class="i"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="fila"><button id="btnDir" class="btn btn-p btn-mini" type="submit"><svg class="i"><use href="#i-search"/></svg>Buscar dirección</button></div>
+      </form>
+      <p id="dirInfo" class="ayuda" aria-live="polite"></p>
+      <ul id="lugares" class="filas"></ul>
+      <p class="ayuda">Direcciones: Nominatim. Rutas: FOSSGIS. Datos © OpenStreetMap · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener" style="color:var(--ambar)">Corregir el mapa</a></p>
+      </div>
+      <div class="bloque">
+      <h2><svg class="i"><use href="#i-mountain"/></svg>Senderos y mapas</h2>
+      <div class="fila">
+        <button id="btnBuscar" class="btn btn-p btn-mini" type="button"><svg class="i"><use href="#i-search"/></svg>Buscar senderos</button>
+        <button id="btnZona" class="btn btn-s btn-mini" type="button"><svg class="i"><use href="#i-download"/></svg>Descargar mapa</button>
+        <label class="btn btn-s btn-mini" for="inputGpx"><svg class="i"><use href="#i-upload"/></svg>Importar GPX</label>
+        <input id="inputGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" class="oculto">
+      </div>
+      <p id="busqInfo" class="ayuda" aria-live="polite"></p>
+      <button id="btnQuitar" class="btn btn-s btn-mini" type="button" hidden><svg class="i"><use href="#i-x"/></svg>Quitar resultados</button>
+      <ul id="resultados" class="filas"></ul>
+      </div>
+      <div class="bloque">
+      <h2><svg class="i"><use href="#i-route"/></svg>Mis rutas</h2>
+      <ul id="misRutas" class="filas"></ul>
+      </div>
+      <div class="bloque">
+      <h2><svg class="i"><use href="#i-map"/></svg>Mis mapas</h2>
+      <ul id="misZonas" class="filas"></ul>
+      </div>
+    </section>
+
+    <section id="v-brujula" class="vista" aria-label="Rumbo">
+      <span class="asa" aria-hidden="true"></span>
+      <div class="cab"><h1>Rumbo</h1></div>
+      <svg class="dial" viewBox="0 0 200 200" aria-label="Brújula">
+        <g id="dial">
+          <circle cx="100" cy="100" r="94" class="aro"/><g id="ticks"></g>
+          <text x="100" y="32" class="pt n">N</text><text x="172" y="106" class="pt">E</text><text x="100" y="180" class="pt">S</text><text x="28" y="106" class="pt">O</text>
+        </g>
+        <g id="meta"><path d="M100 44 L109 64 L91 64 Z" class="flecha"/></g>
+        <path d="M100 150 L100 62" class="aguja"/><circle cx="100" cy="100" r="5" class="centro"/>
+      </svg>
+      <p class="rumbo-num"><span id="grados">--</span>° <span id="cardinal"></span></p>
+      <p id="rutaEstado" class="estado-ruta"></p>
+      <label class="etiqueta" for="destino">Volver a</label>
+      <select id="destino"><option value="">Sin destino</option></select>
+      <p id="destInfo" class="ayuda"></p>
+      <dl class="datos"><dt>Inclinación</dt><dd id="tilt">--</dd><dt>Altitud</dt><dd id="alt">--</dd><dt>Precisión GPS</dt><dd id="prec">--</dd></dl>
+      <button id="btnSensor" class="btn btn-p" type="button"><svg class="i"><use href="#i-compass"/></svg>Activar brújula</button>
+      <p id="sensorInfo" class="ayuda"></p>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-v="mapa" class="tab on" type="button"><svg class="i"><use href="#i-map"/></svg>Mapa</button>
+    <button data-v="explorar" class="tab" type="button"><svg class="i"><use href="#i-mountain"/></svg>Explorar</button>
+    <button data-v="bitacora" class="tab" type="button"><svg class="i"><use href="#i-book-open"/></svg>Bitácora</button>
+    <button data-v="brujula" class="tab" type="button"><svg class="i"><use href="#i-compass"/></svg>Rumbo</button>
+  </nav>
+
+  <div id="camara" class="camara" hidden>
+    <video id="video" playsinline muted></video>
+    <div id="flash" class="flash"></div>
+    <div class="camara-top">
+      <button id="btnCerrarCam" class="camara-btn" type="button" aria-label="Cancelar"><svg class="i"><use href="#i-x"/></svg></button>
+      <button id="btnGirar" class="camara-btn" type="button" aria-label="Cambiar de cámara"><svg class="i"><use href="#i-refresh-cw"/></svg></button>
+    </div>
+    <div class="camara-bottom"><p class="camara-tip">Encuadra el punto de referencia</p><button id="btnDisparo" class="disparo" type="button" aria-label="Tomar foto"></button></div>
+  </div>
+
+  <div id="hoja" class="overlay" hidden>
+    <form id="form" class="hoja" novalidate>
+      <h2>Nuevo punto</h2>
+      <div class="foto-fila">
+        <img id="fotoPrev" alt="" hidden>
+        <button id="btnFoto" class="btn btn-s" type="button"><svg class="i"><use href="#i-camera"/></svg>Tomar foto</button>
+        <input id="inputFoto" type="file" accept="image/*" capture="environment" class="oculto">
+      </div>
+      <div id="soloPunto">
+        <label class="etiqueta" for="tipo">Tipo</label>
+        <select id="tipo"><option>Agua</option><option>Cumbre</option><option>Mirador</option><option>Campamento</option><option>Bifurcación</option><option>Peligro</option><option>Otro</option></select>
+      </div>
+      <label class="etiqueta" for="nombre">Nombre</label>
+      <input id="nombre" type="text" maxlength="60" placeholder="Ej. Ojo de agua bajo la cresta">
+      <p id="nombreAuto" class="ayuda" hidden></p>
+      <dl id="soloRuta" class="datos" hidden><dt>Metros recorridos</dt><dd id="infoMetros"></dd><dt>Tiempo</dt><dd id="infoTiempo"></dd></dl>
+      <label class="etiqueta" for="nota">Nota</label>
+      <textarea id="nota" rows="2" maxlength="300" placeholder="Precauciones, giros, referencias"></textarea>
+      <p id="coordTxt" class="ayuda"></p>
+      <p id="errForm" class="error" hidden></p>
+      <div class="modal-acciones">
+        <button id="btnCancelarPunto" class="btn btn-s btn-grande" type="button">Cancelar</button>
+        <button class="btn btn-p btn-grande" type="submit">Guardar punto</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="ajustes" class="overlay" hidden>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="ajustesTitulo">
+      <h2 id="ajustesTitulo">Almacenamiento</h2>
+      <p id="usoAjustes" class="ayuda"></p>
+      <h2>Copia en una carpeta</h2>
+      <p class="ayuda">La app guarda tus datos en su espacio privado y además deja una copia (JSON y GPX) en la carpeta que elijas. Los mapas descargados no se copian.</p>
+      <p id="carpetaEstado" class="ayuda" aria-live="polite"></p>
+      <p id="sinCarpeta" class="ayuda" hidden>Este navegador no permite elegir carpetas. Usa el botón JSON de abajo y guarda el archivo donde quieras.</p>
+      <div class="fila">
+        <button id="btnCarpeta" class="btn btn-p btn-mini" type="button"><svg class="i"><use href="#i-download"/></svg>Elegir carpeta</button>
+        <button id="btnReconectar" class="btn btn-p btn-mini" type="button" hidden><svg class="i"><use href="#i-refresh-cw"/></svg>Dar permiso</button>
+        <button id="btnQuitarCarpeta" class="btn btn-s btn-mini" type="button" hidden>Dejar de copiar</button>
+        <label class="btn btn-s btn-mini" for="inputCopia"><svg class="i"><use href="#i-upload"/></svg>Restaurar copia</label>
+        <input id="inputCopia" type="file" accept=".json,application/json" class="oculto">
+      </div>
+        <hr class="linea">
+        <h2>Respaldo manual</h2>
+        <p class="ayuda"><b>JSON:</b> úsalo si cambias de teléfono, vas a reinstalar la app o no quieres usar carpeta. Guarda tus puntos con fotos y tus rutas, y lo recuperas con «Restaurar copia».</p>
+        <p class="ayuda"><b>GPX:</b> úsalo si quieres abrir tus recorridos y puntos en otra app (Garmin, Strava, Google Earth) o pasárselos a alguien que no usa BuenRumbo. No lleva fotos y no sirve para restaurar.</p>
+        <div class="fila">
+          <button id="btnExportar" class="btn btn-s btn-mini" type="button"><svg class="i"><use href="#i-download"/></svg>JSON</button>
+          <button id="btnGpx" class="btn btn-s btn-mini" type="button"><svg class="i"><use href="#i-download"/></svg>GPX</button>
+        </div>
+      <div class="modal-acciones"><button id="btnCerrarAjustes" class="btn btn-s btn-grande" type="button">Cerrar</button></div>
+    </div>
+  </div>
+
+  <div id="modal" class="overlay centro" hidden>
+    <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <div id="modalIcono" class="modal-icono" aria-hidden="true"></div>
+      <h3 id="modalTitulo"></h3>
+      <p id="modalTexto"></p>
+      <div class="modal-acciones">
+        <button id="modalCancelar" class="btn btn-s btn-grande" type="button" hidden>Cancelar</button>
+        <button id="modalCerrar" class="btn btn-p btn-grande" type="button">Entendido</button>
+      </div>
+    </div>
+  </div>
+  <script src="mapa-offline.js"></script>
+  <script src="qr.js"></script>
+  <script src="almacen.js"></script>
+  <script src="ajustes.js" defer></script>
+  <script src="compartir.js" defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
